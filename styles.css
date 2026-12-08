@@ -81,6 +81,12 @@ nav .right a{
     margin: 0 10px;
 }
 
+.tippie-icon {
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+}
+
 /* SECTION 1: main*/
 .main-section {
     display: flex;
@@ -301,10 +307,23 @@ nav .right a{
     padding: 0 50px;
 } 
 
-@media (max-width: 1000px){
-    /* NAVABR */
-    
-    nav .right a{
+@media (max-width: 1150px){
+    nav .left a {
+        white-space: nowrap;
+    }
+
+    nav .right {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    nav .right a {
+        display: grid;
+        place-items: center;
+        min-width: 24px;
+        min-height: 28px;
+        margin: 0 8px;
         font-size: 22px;
     }
 
@@ -316,7 +335,9 @@ nav .right a{
         width: 20px;
         height: 20px;
     }
-    
+}
+
+@media (max-width: 1000px){
     /* Section 1: main */
     .main-section .text h2{
         font-size: 35px;
@@ -384,18 +405,18 @@ nav .right a{
 }
 
 @media (max-width: 600px){
-    /* NAVABR */
+    /* Navbar */
     nav {
-        padding: 0 15px;
+        gap: 6px;
+        padding: 0 10px;
     }
 
-    nav .right a{
-        font-size: 22px;
-        margin: 0 2px;
+    nav .left a {
+        font-size: clamp(16px, 5vw, 22px);
     }
 
-    nav .right a span{
-        display: none;
+    nav .right a {
+        margin: 0;
     }
 
     /* Section 1: main */
