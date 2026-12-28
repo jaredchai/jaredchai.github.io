@@ -1,465 +1,177 @@
+/* Both editions use the same compact, single-column layout. */
 :root {
-    --text-color: #1a1c20;
-    --link-color: #4a76ee;
-    --background-color: #F8F8FF;
-    --bullet-color: #e75906;
+    --ink: black;
+    --link: #0645ad;
+    --muted: #555;
+    --rule: #bbb;
+    --serif: Georgia, "Times New Roman", serif;
+    --bar: 3rem;
 }
 
-* {
-    margin:0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 60px;
-}
-
+* { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--bar) + 1px); }
 body {
-    font-family: 'Poppins', sans-serif;
-    background: var(--background-color);
-    max-width: 2000px;
-    padding-top: 60px;
-    margin: 0 auto;
+    max-width: 56rem;
+    margin: auto;
+    padding-inline: 1.25rem;
+    color: var(--ink);
+    background: white;
+    font: 1rem/1.42 var(--serif);
+    overflow-wrap: anywhere;
 }
 
+h1, h2, h3, p, ul, ol { margin: 0; }
+a { color: var(--link); text-decoration: none; text-underline-offset: .16em; }
+p a, li a, main h3 a, footer a {
+    text-decoration: underline;
+    text-decoration-color: #aaa;
+    text-decoration-thickness: 1px;
+}
+a:hover, a:focus-visible { text-decoration: underline; text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+svg { fill: currentColor; flex: none; }
+
+/* Keep the profile links outside the biography so they stay in view. */
+.profiles, .contents, footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.profiles {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: var(--bar);
+    background: white;
+    border-bottom: 1px solid var(--rule);
+    font-size: .9rem;
+}
+
+.profiles a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .32rem;
+    height: 100%;
+    color: var(--ink);
+}
+
+.profiles svg { width: 1rem; height: 1rem; }
+
+.intro { display: flow-root; padding: 1.2rem 0 .9rem; }
+.intro img {
+    float: right;
+    width: 9rem;
+    height: auto;
+    margin: .2rem 0 .25rem 1.75rem;
+}
+
+h1 { font-size: 2.2rem; line-height: 1.15; letter-spacing: -.025em; }
+h1 a { color: inherit; }
+h1 span { font-size: .78em; font-weight: 400; white-space: nowrap; }
+.intro p { margin-top: .4rem; }
+p, li { text-wrap: pretty; }
+.email { font-size: .95rem; }
+.contents { border-block: 1px solid var(--rule); font-size: .98rem; }
+.contents span { display: contents; }
+.contents a { color: inherit; padding: .45rem 0; }
+
+/* Bibliography and curriculum vitae */
+section { padding-block: .7rem; }
+section:not(:last-child) { border-bottom: 1px solid var(--rule); }
 h2 {
-    color: var(--bullet-color);
+    font-size: 1.38rem;
+    line-height: 1.25;
+    margin-bottom: .5rem;
 }
 
-a {
-    color: var(--link-color);
-    text-decoration: none;
+h3 { font-size: 1rem; }
+ul, ol { padding-left: 1.5rem; }
+li::marker { color: var(--muted); }
+.papers { font-family: var(--serif); }
+.papers li + li { margin-top: .45rem; }
+.reference { display: inline-block; max-width: 100%; font-size: .9em; }
+.projects { margin-top: .6rem; }
+#research .row { flex-wrap: nowrap; }
+#research .date { flex: none; }
+#education p + p { margin-top: .25rem; }
+.program {
+    display: block;
+    padding-inline-start: 1rem;
+    font-size: .95rem;
 }
-
-ul{
-    list-style-type: square;
-}
-
-ul li{
-    margin-left: 20px;
-    margin-top: 6px;
-}
-
-ul ul li{
-    margin-left: 40px;
-    margin-top: 0;
-}
-
-ul li::marker{
-    color: var(--bullet-color);
-}
-
-ul ul li::marker {
-    content: '\21B3';
-    color: var(--bullet-color);
-}
-
-
-/* NAVBAR */
-nav {
+.projects .detail::before { content: "· "; color: var(--muted); }
+article + article { margin-top: .6rem; }
+.row {
     display: flex;
     justify-content: space-between;
-    background: var(--background-color);
-    align-items: center;
-    z-index:9999;
-    padding: 0 50px;
-    height: 60px;
-    position:fixed;
-    top:0;left:0;right:0;
+    align-items: baseline;
+    gap: 0 1rem;
+    flex-wrap: wrap;
 }
 
-nav .left a {
-    color: var(--bullet-color);
-    font-size: 22px;
-    font-weight: 600;
+.place, .date, .detail, .motto, footer {
+    color: var(--muted);
+    font-size: .91rem;
+    font-weight: 400;
 }
 
-nav .right a{
-    color: var(--text-color);
-    margin: 0 10px;
+.place { display: inline-block; }
+.place::before { content: "·"; margin: 0 .45em 0 .2em; }
+.date { font-variant-numeric: tabular-nums; }
+.motto { font: italic .82rem var(--serif); letter-spacing: .035em; }
+#industry h3 i { font-weight: 400; }
+#personal p + p { margin-top: .22rem; }
+footer { gap: 1rem; border-top: 1px solid var(--rule); padding: .85rem 0 1.25rem; }
+footer a { flex: none; }
+
+@media (max-width: 50rem) {
+    .profiles a:not(.language) { width: 2.75rem; }
+    .profiles span { display: none; }
+    .profiles svg { width: 1.2rem; height: 1.2rem; }
+    .intro img { width: 7.25rem; margin-left: 1rem; }
 }
 
-.tippie-icon {
-    width: 1em;
-    height: 1em;
-    vertical-align: -0.125em;
-}
-
-/* SECTION 1: main*/
-.main-section {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 50px;
-    margin: 50px 0;
-    margin-bottom: 100px;
-    gap: 40px;
-}
-
-.main-section .headshot{
-    flex: 2;
-    display: flex;
-    justify-content: left;
-}
-
-.main-section .headshot img{
-    width: 300px;
-    border-radius: 50%;
-}
-
-.main-section .text{
-    flex: 5;
-    justify-content: right;
-}
-
-.main-section .text h2{
-    font-size: 45px;
-}
-
-.main-section .text p{
-    margin-top: 5px;
-}
-
-.main-section .text .email p{
-    margin-top: 20px;
-}
-
-.main-section .text .links{
-    margin-top: 20px;
-}
-
-.main-section .text .links a{
-    display: inline-block;
-    padding: 5px 10px;
-    border: 2px solid var(--link-color);
-    border-radius: 5px;
-    margin-right: 10px;
-    margin-bottom: 10px;
-    transition: .1s;
-}
-
-.main-section .text .links a:hover {
-    color: var(--text-color);
-    border: 2px solid var(--text-color);
-}
-
-/* Section 2: Education*/
-.education-section {
-    padding: 0 50px;
-    margin-bottom: 50px;
-}
-.education-section .UIowa{
-    margin-left: 15px;
-}
-
-.education-section .GaTech{
-    margin-left: 15px;
-}
-
-.education-section .Michigan{
-    margin-left: 15px;
-}
-
-.education-section .text h2{
-    font-size: 30px;
-}
-
-.education-section .text h3{
-    margin-top: 10px;
-    font-size: 20px;
-}
-
-.education-section .text p{
-    font-size: 14px;
-}
-
-.education-section .text .Michigan h3{
-    margin-top: 20px;
-}
-
-/* Section 3: publication*/
-.publication-section {
-    padding: 0 50px;
-    margin-bottom: 50px;
-}
-
-.publication-section .text h2{
-    font-size: 30px;
-}
-
-.publication-section .text p{
-    font-size: 14px;
-}
-
-.publication-section .pubs{
-    margin-left: 15px;
-}
-
-/* Section 4: research*/
-.research-section {
-    padding: 0 50px;
-    margin-bottom: 50px;
-}
-
-.research-section .text h2{
-    font-size: 30px;
-}
-
-.research-section .text p{
-    font-size: 14px;
-}
-
-.research-section .researches{
-    margin-left: 15px;
-}
-
-/* Section 5: Teaching*/
-.teaching-section {
-    padding: 0 50px;
-    margin-bottom: 50px;
-}
-.teaching-section .GaTech{
-    margin-left: 15px;
-}
-
-.teaching-section .Michigan{
-    margin-left: 15px;
-}
-
-.teaching-section .text h2{
-    font-size: 30px;
-}
-
-.teaching-section .text h3{
-    margin-top: 10px;
-    font-size: 20px;
-}
-
-.teaching-section .text p{
-    font-size: 14px;
-}
-
-.teaching-section .text .Michigan h3{
-    margin-top: 20px;
-}
-
-/* Section 6: awards*/
-.awards-section {
-    padding: 0 50px;
-    margin-bottom: 50px;
-}
-
-.awards-section .text h2{
-    font-size: 30px;
-}
-
-.awards-section .text p{
-    font-size: 14px;
-}
-
-.awards-section .awards{
-    margin-left: 15px;
-}
-
-/* Section 7: industry*/
-.industry-section {
-    padding: 0 50px;
-    margin-bottom: 50px;
-}
-
-.industry-section .text h2{
-    font-size: 30px;
-}
-
-.industry-section .text p{
-    font-size: 14px;
-}
-
-.industry-section .companies{
-    margin-left: 15px;
-}
-
-/* Section 8: personal*/
-.personal-section {
-    padding: 0 50px;
-    margin-bottom: 50px;
-}
-
-.personal-section .text h2{
-    font-size: 30px;
-}
-
-.personal-section .text p{
-    font-size: 14px;
-}
-
-.personal-section .cat img{
-    margin-top: 20px;
-    width: 300px;
-    border-radius: 50%;
-}
-
-/* Footer */
-.footer {
-    font-size: 12px;
-    padding: 0 50px;
-} 
-
-@media (max-width: 1150px){
-    nav .left a {
-        white-space: nowrap;
-    }
-
-    nav .right {
+@media (max-width: 41rem) {
+    :root { --bar: 2.8rem; }
+    body { padding-inline: 4.5%; }
+    .profiles a:not(.language) { width: 10vw; }
+    .intro { padding: .9rem 0 .7rem; }
+    .intro img { width: clamp(4.75rem, 22vw, 6.5rem); margin: .2rem 0 .35rem .85rem; }
+    h1 { font-size: clamp(1.55rem, 7.5vw, 1.88rem); }
+    .contents { flex-direction: column; font-size: .9rem; padding: .15rem 0; }
+    .contents span {
         display: flex;
         flex-wrap: wrap;
-        justify-content: flex-end;
+        align-items: center;
+        justify-content: center;
+        column-gap: 4vw;
     }
-
-    nav .right a {
-        display: grid;
-        place-items: center;
-        min-width: 24px;
-        min-height: 28px;
-        margin: 0 8px;
-        font-size: 22px;
-    }
-
-    nav .right a span{
-        display: none;
-    }
-
-    nav .right .chineselink .ChineseIcon{
-        width: 20px;
-        height: 20px;
-    }
+    .contents a { padding-block: .3rem; }
+    section { padding-block: .6rem; }
+    h2 { font-size: 1.28rem; margin-bottom: .4rem; }
+    .row { column-gap: .45rem; }
+    div.row { display: block; }
+    .place { display: inline; text-wrap: pretty; }
+    #teaching p + p, #industry p + p { margin-top: .22rem; }
+    footer { font-size: .82rem; }
 }
 
-@media (max-width: 1000px){
-    /* Section 1: main */
-    .main-section .text h2{
-        font-size: 35px;
-    }
-    
-    /* Section 2: Education */
-    .education-section .text h2{
-        font-size: 20px;
-    }
-
-    .education-section .text h3{
-        font-size: 16px;
-    }
-
-    /* Section 3: Publication */
-    .publication-section .text h2{
-        font-size: 20px;
-    }
-
-    /* Section 4: Research */
-    .research-section .text h2{
-        font-size: 20px;
-    }
-
-    /* Section 5: teaching */
-    .teaching-section .text h2{
-        font-size: 20px;
-    }
-
-    .teaching-section .text h3{
-        font-size: 16px;
-    }
-
-    /* Section 6: awards */
-    .awards-section .text h2{
-        font-size: 20px;
-    }
-
-    /* Section 7: industry */
-    .industry-section .text h2{
-        font-size: 20px;
-    }
-
-    /* Section 8: personal */
-    .personal-section .text h2{
-        font-size: 20px;
-    }
+@media (max-width: 30rem) {
+    #education .place { display: block; }
+    #education .place::before { content: none; }
 }
 
-@media (max-width: 740px){
-    /* Section 1: main */
-    .main-section {
-        flex-direction: column;
-        margin-bottom: 100px;
-    }
-
-    .main-section .text p{
-        margin-top: 10px;
-    }
-
-    .main-section .headshot img{
-        width: 150px;
-        border-radius: 50%;
-    }
+@media (max-width: 24rem) {
+    .language svg { display: none; }
+    .contents { font-size: .84rem; }
+    .contents span { column-gap: 2.8vw; }
 }
 
-@media (max-width: 600px){
-    /* Navbar */
-    nav {
-        gap: 6px;
-        padding: 0 10px;
-    }
-
-    nav .left a {
-        font-size: clamp(16px, 5vw, 22px);
-    }
-
-    nav .right a {
-        margin: 0;
-    }
-
-    /* Section 1: main */
-    .main-section {
-        padding: 0 20px;
-    }
-
-    .main-section .text h2{
-        font-size: 30px;
-    }
-
-    /* Section 2: Education */
-    .education-section {
-        padding: 0 20px;
-    }
-
-    /* Section 3: Publication */
-    .publication-section {
-        padding: 0 20px;
-    }
-
-    /* Section 4: research */
-    .research-section {
-        padding: 0 20px;
-    }
-
-    /* Section 5: teaching */
-    .teaching-section {
-        padding: 0 20px;
-    }
-
-    /* Section 6: awards */
-    .awards-section {
-        padding: 0 20px;
-    }
-
-    /* Section 7: industry */
-    .industry-section {
-        padding: 0 20px;
-    }
-
-    /* Section 8: personal */
-    .personal-section {
-        padding: 0 20px;
-    }
+@media print {
+    body { max-width: none; padding: 0; font-size: 10pt; }
+    nav.profiles, nav.contents, footer a { display: none; }
+    h2, h3 { break-after: avoid; }
+    article, li, .intro { break-inside: avoid; }
 }
