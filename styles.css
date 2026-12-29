@@ -74,7 +74,6 @@ h1 span { font-size: .78em; font-weight: 400; white-space: nowrap; }
 p, li { text-wrap: pretty; }
 .email { font-size: .95rem; }
 .contents { border-block: 1px solid var(--rule); font-size: .98rem; }
-.contents span { display: contents; }
 .contents a { color: inherit; padding: .45rem 0; }
 
 /* Bibliography and curriculum vitae */
@@ -133,22 +132,59 @@ footer a { flex: none; }
     .intro img { width: 7.25rem; margin-left: 1rem; }
 }
 
+/* Keep both rows clear of fragment targets, including on touch devices in landscape. */
+@media screen and (max-width: 41rem), screen and (pointer: coarse) {
+    :root {
+        --bar: 2.875rem;
+        --nav-row: 2.75rem;
+        --nav-height: var(--nav-row);
+        scroll-padding-top: calc(var(--bar) + var(--nav-height) + 2px);
+    }
+
+    body { padding-top: var(--bar); }
+    .profiles {
+        position: fixed;
+        inset-inline: 0;
+        z-index: 2;
+        max-width: 53.5rem;
+        margin-inline: auto;
+        width: calc(100% - 2.5rem);
+    }
+
+    .contents {
+        position: sticky;
+        top: var(--bar);
+        z-index: 1;
+        background: white;
+        font-size: .95rem;
+    }
+
+    .contents a {
+        display: grid;
+        place-items: center;
+        min-height: var(--nav-row);
+        padding: 0;
+        color: var(--link);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-align: center;
+        line-height: 1.2;
+    }
+}
+
 @media (max-width: 41rem) {
-    :root { --bar: 2.8rem; }
+    :root { --nav-height: calc(2 * var(--nav-row)); }
+    .profiles { width: 91%; }
     body { padding-inline: 4.5%; }
     .profiles a:not(.language) { width: 10vw; }
     .intro { padding: .9rem 0 .7rem; }
     .intro img { width: clamp(4.75rem, 22vw, 6.5rem); margin: .2rem 0 .35rem .85rem; }
     h1 { font-size: clamp(1.55rem, 7.5vw, 1.88rem); }
-    .contents { flex-direction: column; font-size: .9rem; padding: .15rem 0; }
-    .contents span {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: center;
-        column-gap: 4vw;
+    .contents {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
     }
-    .contents a { padding-block: .3rem; }
+    html:lang(en) .contents { grid-template-columns: 1fr minmax(8.6em, 1.35fr) 1fr; }
     section { padding-block: .6rem; }
     h2 { font-size: 1.28rem; margin-bottom: .4rem; }
     .row { column-gap: .45rem; }
@@ -165,8 +201,7 @@ footer a { flex: none; }
 
 @media (max-width: 24rem) {
     .language svg { display: none; }
-    .contents { font-size: .84rem; }
-    .contents span { column-gap: 2.8vw; }
+    html:lang(en) .contents { font-size: .875rem; }
 }
 
 @media print {
